@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Heritage dark theme - deep charcoal */
+    --background: 14% 0.01 220;
+    --foreground: 88% 0.02 80;
+
+    /* Surfaces */
+    --card: 18% 0.012 215;
+    --card-foreground: 88% 0.02 80;
+    --popover: 20% 0.012 215;
+    --popover-foreground: 88% 0.02 80;
+
+    /* Copper/bronze primary accent */
+    --primary: 58% 0.1 55;
+    --primary-foreground: 14% 0.01 220;
+
+    /* Muted surfaces */
+    --secondary: 22% 0.01 215;
+    --secondary-foreground: 78% 0.015 80;
+    --muted: 20% 0.01 215;
+    --muted-foreground: 62% 0.015 80;
+
+    /* Accent copper */
+    --accent: 58% 0.1 55;
+    --accent-foreground: 14% 0.01 220;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Borders */
+    --border: 25% 0.01 215;
+    --input: 22% 0.01 215;
+    --ring: 58% 0.1 55;
+
+    /* Charts */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 16% 0.012 215;
+    --sidebar-foreground: 88% 0.02 80;
+    --sidebar-primary: 58% 0.1 55;
+    --sidebar-primary-foreground: 14% 0.01 220;
+    --sidebar-accent: 22% 0.01 215;
+    --sidebar-accent-foreground: 88% 0.02 80;
+    --sidebar-border: 25% 0.01 215;
+    --sidebar-ring: 58% 0.1 55;
+
+    /* Custom tokens */
+    --copper: 58% 0.1 55;
+    --copper-light: 65% 0.09 55;
+    --copper-dark: 48% 0.1 55;
+    --parchment: 88% 0.025 80;
+    --parchment-muted: 72% 0.018 80;
+    --surface-dark: 16% 0.01 215;
+    --surface-medium: 20% 0.012 215;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+}
+
+@layer utilities {
+  .font-serif-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+  .font-sans-ui {
+    font-family: "General Sans", sans-serif;
+  }
+  .text-copper {
+    color: oklch(var(--copper));
+  }
+  .bg-copper {
+    background-color: oklch(var(--copper));
+  }
+  .border-copper {
+    border-color: oklch(var(--copper));
+  }
+  .text-parchment {
+    color: oklch(var(--parchment));
+  }
+  .text-parchment-muted {
+    color: oklch(var(--parchment-muted));
+  }
+  .bg-surface-dark {
+    background-color: oklch(var(--surface-dark));
+  }
+  .bg-surface-medium {
+    background-color: oklch(var(--surface-medium));
+  }
+  .reconstruction-filter {
+    filter: brightness(1.1) contrast(1.05) saturate(1.15) hue-rotate(5deg)
+      sepia(0.1);
+  }
+}
